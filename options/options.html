@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="optionsHeaderTitle">SplitSync Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="settings-layout">
+    <!-- Sidebar / Header -->
+    <header class="settings-header">
+      <div class="brand">
+        <div class="logo-icon" style="background: transparent; display: flex; align-items: center; justify-content: center;">
+          <img src="../icons/icon-48.png" alt="SplitSync" style="width: 28px; height: 28px; border-radius: 6px; object-fit: contain;">
+        </div>
+        <div class="brand-info">
+          <h1 data-i18n="optionsHeaderTitle">SplitSync Settings</h1>
+          <p data-i18n="optionsHeaderSubtitle">Parametric URLs, Field Mappings, and Automation Behavior</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="lang-picker" data-i18n-title="langPickerTitle" title="Language" style="display:inline-flex; margin-right: 12px; background: rgba(0,0,0,0.25); border-radius: 6px; overflow: hidden; border: 1px solid rgba(255,255,255,0.15);">
+          <button class="lang-btn" data-lang="tr" style="padding: 6px 10px; border:none; background:transparent; color:#94a3b8; cursor:pointer; font-weight:600;">TR</button>
+          <button class="lang-btn" data-lang="en" style="padding: 6px 10px; border:none; background:transparent; color:#94a3b8; cursor:pointer; font-weight:600;">EN</button>
+        </div>
+        <button id="saveTopBtn" class="btn btn-primary" data-i18n="optionsSaveBtn">Save Settings</button>
+      </div>
+    </header>
+
+    <main class="settings-content">
+      <!-- Section 1: Default Parametric URLs -->
+      <section class="card">
+        <div class="card-header">
+          <h2 data-i18n="optionsDefaultUrlsTitle">🌐 Default Parametric URLs</h2>
+          <p data-i18n="optionsDefaultUrlsDesc">These URLs will be pre-filled automatically when opening the extension.</p>
+        </div>
+        <div class="card-body form-grid">
+          <div class="form-group">
+            <label for="defaultLeftUrl" data-i18n="optionsLeftLabel">Left Webpage (Source Data):</label>
+            <input type="url" id="defaultLeftUrl" placeholder="https://..." class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="defaultRightUrl" data-i18n="optionsRightLabel">Right Webpage (Target Form):</label>
+            <input type="url" id="defaultRightUrl" placeholder="https://..." class="form-input">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Parametric Field Mappings -->
+      <section class="card">
+        <div class="card-header flex-between">
+          <div>
+            <h2 data-i18n="optionsMappingsTitle">🎯 Parametric Field Mappings</h2>
+            <p data-i18n="optionsMappingsDesc">Define rules to extract data from left selectors and auto-populate right form elements.</p>
+          </div>
+          <div class="button-group">
+            <button id="loadStudentPresetBtn" class="btn btn-primary btn-sm" data-i18n="optionsStudentPresetBtn">🎓 Student Grading Preset</button>
+            <button id="loadPresetMappingsBtn" class="btn btn-secondary btn-sm" data-i18n="optionsTicketPresetBtn">Ticket Demo</button>
+            <button id="addMappingBtn" class="btn btn-outline btn-sm" data-i18n="optionsAddRuleBtn">+ Add Rule</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="table-container">
+            <table class="mappings-table" id="mappingsTable">
+              <thead>
+                <tr>
+                  <th style="width: 22%;" data-i18n="optionsThKey">Field Key</th>
+                  <th style="width: 28%;" data-i18n="optionsThLeftSel">Left Source Selector</th>
+                  <th style="width: 18%;" data-i18n="optionsThExtract">Extract From</th>
+                  <th style="width: 24%;" data-i18n="optionsThRightSel">Right Target Selector</th>
+                  <th style="width: 8%; text-align: center;" data-i18n="optionsThAction">Action</th>
+                </tr>
+              </thead>
+              <tbody id="mappingsTableBody">
+                <!-- Dynamically generated rows -->
+              </tbody>
+            </table>
+          </div>
+          <p class="table-hint" data-i18n="optionsTableHint">
+            💡 Smart Fallback: If no mapping matches, SplitSync automatically detects common fields by matching IDs, names, and data attributes.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3: Automation & Visual Preferences -->
+      <section class="card">
+        <div class="card-header">
+          <h2 data-i18n="optionsBehaviorTitle">⚡ Behavior & UI Preferences</h2>
+          <p data-i18n="optionsBehaviorDesc">Fine-tune how the extension behaves during split-screen sessions.</p>
+        </div>
+        <div class="card-body checklist">
+          <label class="checkbox-row">
+            <input type="checkbox" id="prefAutoFill">
+            <div>
+              <span class="label-title" data-i18n="optionsPrefAutoFillTitle">Auto-fill target form when both pages load</span>
+              <span class="label-desc" data-i18n="optionsPrefAutoFillDesc">Automatically extracts left data and populates right form once both tabs finish loading.</span>
+            </div>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="prefFloatingWidgets">
+            <div>
+              <span class="label-title" data-i18n="optionsPrefFloatingTitle">Show floating quick-sync widget on split pages</span>
+              <span class="label-desc" data-i18n="optionsPrefFloatingDesc">Injects a direct sync badge button inside pages.</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Save Footer -->
+      <div class="save-footer">
+        <div id="saveAlert" class="save-alert"></div>
+        <button id="saveBottomBtn" class="btn btn-primary btn-lg" data-i18n="optionsSaveAllBtn">Save All Settings</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

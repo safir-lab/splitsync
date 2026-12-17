@@ -1,0 +1,8 @@
+.freebuff
+.remember
+*.swp
+_metadata
+dist/
+*.zip
+*.crx
+*.pem

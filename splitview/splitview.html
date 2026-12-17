@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="workspaceTitle">SplitSync - Split View</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="splitview.css">
+</head>
+<body>
+  <!-- Top Navigation & Control Bar -->
+  <header class="workspace-nav">
+    <div class="nav-brand">
+      <img src="../icons/icon-48.png" alt="SplitSync" class="brand-logo" style="width: 26px; height: 26px; border-radius: 6px; object-fit: contain;">
+      <span class="brand-title" data-i18n="appName">SplitSync</span>
+    </div>
+
+    <!-- Left URL Bar -->
+    <div class="url-bar-container left-url-bar">
+      <span class="pane-tag tag-left">L</span>
+      <input type="text" id="leftUrlInput" class="url-input" placeholder="Left Page URL (Source)..." data-i18n-placeholder="leftUrlPlaceholder" />
+      <button id="leftGoBtn" class="nav-btn" title="Navigate" data-i18n-title="navNavigate">➔</button>
+      <button id="leftReloadBtn" class="nav-btn" title="Reload Page" data-i18n-title="navReload">⟳</button>
+    </div>
+
+    <!-- Center Action Controls -->
+    <div class="center-controls">
+      <div id="contextStatusPill" class="context-pill" title="Class section and attendance date match status" data-i18n-title="contextPillAbsenceTitle">
+        <span class="context-icon">🔍</span>
+        <span class="context-text" data-i18n="checkingContext">Checking...</span>
+      </div>
+
+      <button id="mapFieldsBtn" class="btn btn-infer btn-gear" title="Inspect both pages and review inferred field mappings" data-i18n-title="autoMapFieldsTitle" aria-label="Auto-Map Fields">
+        <svg class="btn-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <button id="syncLeftToRightBtn" class="btn btn-sync" title="Transfer attendance from Left pane to Right pane" data-i18n-title="syncLeftToRightTitle">
+        <span data-i18n="syncLeftToRight">Transfer Left to Right</span>
+        <svg class="btn-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="13 6 19 12 13 18"></polyline>
+        </svg>
+      </button>
+
+      <button id="syncRightToLeftBtn" class="btn btn-sync-reverse" title="Transfer attendance from Right pane to Left pane" data-i18n-title="syncRightToLeftTitle">
+        <svg class="btn-svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="11 6 5 12 11 18"></polyline>
+        </svg>
+        <span data-i18n="syncRightToLeft">Transfer Right to Left</span>
+      </button>
+
+      <div class="ratio-picker">
+        <button class="ratio-btn active" data-ratio="50">50/50</button>
+        <button class="ratio-btn" data-ratio="60">60/40</button>
+        <button class="ratio-btn" data-ratio="40">40/60</button>
+      </div>
+
+      <div class="lang-picker" title="Language" data-i18n-title="langPickerTitle">
+        <button class="lang-btn" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <!-- Right URL Bar -->
+    <div class="url-bar-container right-url-bar">
+      <span class="pane-tag tag-right">R</span>
+      <input type="text" id="rightUrlInput" class="url-input" placeholder="Right Page URL (Target Form)..." data-i18n-placeholder="rightUrlPlaceholder" />
+      <button id="rightGoBtn" class="nav-btn" title="Navigate" data-i18n-title="navNavigate">➔</button>
+      <button id="rightReloadBtn" class="nav-btn" title="Reload Page" data-i18n-title="navReload">⟳</button>
+    </div>
+  </header>
+
+  <!-- Dual Split Panes Container -->
+  <main class="split-viewport" id="splitViewport">
+    <!-- Left Pane -->
+    <div class="split-pane left-pane" id="leftPane">
+      <iframe 
+        id="leftFrame" 
+        name="splitsync_left" 
+        src="about:blank"
+        allow="clipboard-read; clipboard-write; forms"
+      ></iframe>
+    </div>
+
+    <!-- Draggable Divider -->
+    <div class="split-divider" id="splitDivider" title="Click and drag to resize panes" data-i18n-title="dividerTitle">
+      <div class="divider-handle"></div>
+    </div>
+
+    <!-- Right Pane -->
+    <div class="split-pane right-pane" id="rightPane">
+      <iframe 
+        id="rightFrame" 
+        name="splitsync_right" 
+        src="about:blank"
+        allow="clipboard-read; clipboard-write; forms"
+      ></iframe>
+    </div>
+
+    <!-- Drag overlay to prevent iframes from eating mouse events during resize -->
+    <div class="resize-overlay" id="resizeOverlay"></div>
+  </main>
+
+  <!-- Interactive Field Mapping Modal -->
+  <div id="mappingModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 data-i18n="modalTitle">🧠 Smart Field Mapping & Inference</h2>
+          <span class="modal-badge" id="inferredBadge" data-i18n="modalBadgeReady">Ready</span>
+        </div>
+        <button class="modal-close-btn" id="closeModalBtn" title="Cancel" data-i18n-title="cancelBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" data-i18n="modalDesc">
+          SplitSync inspected both pages and inferred the best matches below. Review or adjust any field before applying.
+        </p>
+        <div class="mapping-table-wrap">
+          <table class="modal-table">
+            <thead>
+              <tr>
+                <th style="width: 36%;" data-i18n="thSourceData">Source Data (Left Pane)</th>
+                <th style="width: 6%; text-align: center;">➔</th>
+                <th style="width: 42%;" data-i18n="thTargetField">Target Form Field (Right Pane)</th>
+                <th style="width: 16%; text-align: center;" data-i18n="thMatchScore">Match Score</th>
+              </tr>
+            </thead>
+            <tbody id="inferredTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <label class="save-preset-toggle">
+          <input type="checkbox" id="saveInferredAsDefault" checked>
+          <span data-i18n="saveMappingPreset">Save this mapping for future syncs</span>
+        </label>
+        <div class="modal-btn-group">
+          <button id="cancelModalBtn" class="btn btn-secondary" data-i18n="cancelBtn">Cancel</button>
+          <button id="applySyncBtn" class="btn btn-sync">
+            <span data-i18n="applySyncBtn">⚡ Apply & Sync to Form</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="workspaceToast" class="workspace-toast"></div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="splitview.js"></script>
+</body>
+</html>
