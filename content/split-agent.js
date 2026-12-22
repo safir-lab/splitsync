@@ -790,21 +790,10 @@
     const nativeInput = cell.querySelector('input[type="checkbox"], input[type="radio"]');
 
     if (nativeInput) {
-      if (nativeInput.type === 'radio') {
-        if (!shouldCheck) return false;
-        if (!currentlyChecked) {
-          const clickTarget = cell.querySelector('label, mat-radio-button, .mat-mdc-radio-button, .p-radiobutton-box') || nativeInput;
-          clickTarget.click();
-          if (!nativeInput.checked) {
-            nativeInput.checked = true;
-            nativeInput.dispatchEvent(new Event('change', { bubbles: true }));
-            nativeInput.dispatchEvent(new Event('input', { bubbles: true }));
-          }
-        }
-        return true;
-      }
       if (currentlyChecked !== shouldCheck) {
-        const clickTarget = cell.querySelector('label, mat-checkbox, .mat-mdc-checkbox, .p-checkbox-box') || nativeInput;
+        const clickTarget = nativeInput.type === 'radio'
+          ? (cell.querySelector('label, mat-radio-button, .mat-mdc-radio-button, .p-radiobutton-box') || nativeInput)
+          : (cell.querySelector('label, mat-checkbox, .mat-mdc-checkbox, .p-checkbox-box') || nativeInput);
         clickTarget.click();
         if (nativeInput.checked !== shouldCheck) {
           nativeInput.checked = shouldCheck;
@@ -817,8 +806,6 @@
 
     const customToggle = cell.querySelector('[role="radio"], [role="checkbox"], mat-radio-button, mat-checkbox, .p-radiobutton, .p-checkbox, button');
     if (customToggle) {
-      const isRadio = customToggle.getAttribute('role') === 'radio' || /radio/i.test(customToggle.tagName + ' ' + (customToggle.className || ''));
-      if (isRadio && !shouldCheck) return false;
       if (currentlyChecked !== shouldCheck) {
         customToggle.click();
       }
@@ -930,13 +917,19 @@
       const absenceTypes = ['tamgun', 'sabah', 'oglen', 'nobet', 'gec'];
       if (!applied) {
         if (targetStatus && colMap[targetStatus] >= 0 && cells[colMap[targetStatus]]) {
-          // Uncheck other absence checkboxes first
+          const targetCell = cells[colMap[targetStatus]];
+          const targetRadio = targetCell.querySelector('input[type="radio"]');
+          // Uncheck other absence cells first (radios sharing a name with target auto-uncheck)
           absenceTypes.forEach((t) => {
             if (t !== targetStatus && colMap[t] >= 0 && cells[colMap[t]]) {
+              const otherRadio = cells[colMap[t]].querySelector('input[type="radio"]');
+              if (targetRadio && otherRadio && targetRadio.name && targetRadio.name === otherRadio.name) {
+                return;
+              }
               setInteractiveCellState(cells[colMap[t]], false);
             }
           });
-          if (setInteractiveCellState(cells[colMap[targetStatus]], true)) {
+          if (setInteractiveCellState(targetCell, true)) {
             applied = true;
           }
         } else if (!targetStatus) {
